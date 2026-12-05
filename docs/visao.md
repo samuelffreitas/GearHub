@@ -1,30 +1,20 @@
 # Visão do sistema
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas e João Oliveira · **Turma:** A
-**Entrega:** E1 — Visão e plano · 22 de novembro de 2026
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Versão:** E2 — 6 de dezembro de 2026
 
-> Nota de contexto: Os dados de utilizadores, equipamentos e requisições usados em exemplos, testes e demonstrações são inteiramente fictícios.
+> Todos os dados de utilizadores, equipamentos e requisições usados em exemplos, testes e demonstrações são fictícios.
 
 ---
 
 ## 1. Problema
 
-O empréstimo de portáteis e kits é hoje gerido fora de qualquer sistema. O pedido é feito informalmente ao balcão, o registo do que saiu e do que voltou fica em papel ou numa folha de cálculo mantida à mão, e o estado real de cada equipamento só é conhecido por quem está de serviço nesse momento.
+O empréstimo de portáteis e kits é gerido fora de qualquer sistema: pedido ao balcão, registo em papel ou folha de cálculo, estado real conhecido só por quem está de serviço. Daí resultam três falhas, que o sistema existe para eliminar:
 
-Daí resultam três falhas, que correspondem às três dificuldades do domínio e que o sistema existe para eliminar:
-
-### 1.1 O estado do equipamento não é fiável
-
-Não há forma de saber, num dado instante, se um portátil está disponível, reservado, emprestado, em atraso ou em manutenção. 
-
-### 1.2 Os atrasos não são detetados
-
-A devolução fora de prazo só é notada quando alguém precisa do equipamento e ele não está lá, ou seja, "Em atraso" não existe como estado.
-
-### 1.3 As penalizações não são aplicadas de forma consistente
-
-Sem regra escrita e sem registo do que aconteceu, a consequência de um atraso depende de quem está a atender.
+1. **Estado não fiável.** Não se sabe se um equipamento está disponível, reservado, emprestado, em atraso ou em manutenção.
+2. **Atrasos não detetados.** Só se nota quando alguém precisa do equipamento. "Em atraso" não existe como estado.
+3. **Penalizações inconsistentes.** Sem regra escrita nem registo, a consequência depende de quem atende.
 
 ---
 
@@ -32,36 +22,29 @@ Sem regra escrita e sem registo do que aconteceu, a consequência de um atraso d
 
 | Utilizador | O que faz no sistema |
 |---|---|
-| **Requisitante** (aluno ou docente) | Consulta o que está disponível, submete uma requisição, levanta e devolve o equipamento, consulta as suas requisições e o seu estado de penalização. |
-| **Técnico de balcão** | Aprova ou recusa requisições, confirma o levantamento fixando o prazo de devolução, regista a devolução e marca equipamento como em manutenção. |
-| **Gestor do parque de equipamentos** | Mantém o catálogo de equipamentos e kits, consulta o histórico de cada equipamento e a lista de requisições em atraso. |
-
+| **Requisitante** (aluno ou docente) | Consulta o disponível, submete requisições, levanta e devolve, vê as suas requisições e penalização. |
+| **Técnico de balcão** | Aprova ou recusa, confirma o levantamento (fixa o prazo), regista a devolução, marca manutenção. |
+| **Gestor do parque** | Mantém o catálogo, vê o histórico de cada equipamento e as requisições em atraso. |
 
 ---
 
-## 3. O que fica fora do âmbito
+## 3. Fora do âmbito
 
-Os temas seguintes ficam **explicitamente** fora do âmbito. Qualquer proposta nestes termos é rejeitada por referência a esta secção, venha de um elemento do grupo ou de uma ferramenta de IA:
+Qualquer proposta nestes termos é rejeitada por referência a esta secção, venha de um elemento do grupo ou de uma ferramenta de IA.
 
-| Fora do âmbito | Fronteira exata |
+| Fora do âmbito | Fronteira |
 |---|---|
-| **Pagamentos reais** | A penalização é registada e produz efeito dentro do sistema, impedindo novas requisições. Não há cobrança, integração bancária nem emissão de documentos de dívida. |
-| **Gestão de compras e inventário patrimonial** | O catálogo de equipamentos é dado. O sistema não trata aquisições, abates, amortizações nem contabilidade. |
-| **Integração com sistemas externos** | Sem autenticação institucional, sem calendário académico, sem envio de email ou SMS. As notificações de aproximação do prazo ficam fora desta iteração. |
-| **Manutenção como processo** | Um equipamento pode ser marcado como "em manutenção", mas o sistema não gere ordens de reparação, prazos de assistência, custos nem fornecedores. |
-| **Reserva por calendário** | A requisição é para levantamento imediato ou para uma data única. Não há agenda nem gestão de conflitos de horário. |
-| **Devolução parcial de kits** | Um kit é tratado como unidade indivisível. Devolve-se inteiro ou fica por devolver. |
-| **Aplicação móvel, leitura de códigos de barras e interface elaborada** | A qualidade visual não é objeto de avaliação. A interface é a mínima necessária para executar os casos de uso. |
-| **Dados pessoais reais** | Nenhum nome, email ou número de aluno real entra no sistema nem nos prompts dados às ferramentas de IA. |
+| Pagamentos reais | A penalização só impede novas requisições. Sem cobrança, banco ou dívida. |
+| Compras e inventário patrimonial | O catálogo é dado. Sem aquisições, abates ou contabilidade. |
+| Integração externa | Sem autenticação institucional, calendário académico, email ou SMS. Sem avisos de prazo. |
+| Manutenção como processo | Só existe o estado "em manutenção". Sem ordens de reparação, custos ou fornecedores. |
+| Reserva por calendário | Levantamento imediato ou data única. Sem agenda nem conflitos de horário. |
+| Devolução parcial de kits | O kit é indivisível: devolve-se inteiro ou fica por devolver. |
+| Móvel, códigos de barras, interface elaborada | A interface é a mínima para executar os casos de uso. |
+| Dados pessoais reais | Nenhum nome, email ou número de aluno real no sistema nem nos prompts de IA. |
 
 ---
 
 ## 4. Documentos relacionados
 
-| Documento | Conteúdo |
-|---|---|
-| [`stakeholders.md`](stakeholders.md) | Identificação, classificação, matriz poder–interesse e comunicação |
-| [`riscos.md`](riscos.md) | Registo de riscos com probabilidade, impacto, nível e resposta |
-| [`processo.md`](processo.md) | Modelo de processo escolhido e alternativas consideradas |
-| [`backlog.md`](backlog.md) | Product Goal, backlog priorizado em MoSCoW e critérios de aceitação |
-| [`dod.md`](dod.md) | Definition of Done aplicada a todas as histórias |
+[`stakeholders.md`](stakeholders.md) · [`riscos.md`](riscos.md) · [`processo.md`](processo.md) · [`backlog.md`](backlog.md) · [`dod.md`](dod.md)

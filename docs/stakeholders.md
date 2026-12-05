@@ -1,140 +1,79 @@
 # Análise de stakeholders
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas e João Oliveira · **Turma:** A
-**Entrega:** E1 — Visão e plano · 22 de novembro de 2026
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Versão:** E2 — 6 de dezembro de 2026
 
-> Os stakeholders são fictícios, nenhum corresponde a uma pessoa real e nenhum nome real é usado.
-
----
-
-## 1. Identificação
-
-Critério de identificação: **quem usa, paga, gere, mantém ou é afetado pelo sistema.**
-
-| ID | Stakeholder | Categoria | Porque é stakeholder |
-|---|---|---|---|
-| **STK-01** | Requisitante (aluno ou docente) | Utilizador final | **Usa** o sistema para pedir, levantar e devolver equipamento. |
-| **STK-02** | Técnico de balcão | Utilizador final | **Usa** o sistema para aprovar, entregar e receber equipamentos. |
-| **STK-03** | Gestor do parque de equipamentos | Cliente | **Gere** o catálogo e responde pelo estado do parque. |
-| **STK-04** | Direção dos serviços | Cliente / patrocinador | **Paga** o sistema e define a política de empréstimo e de penalização. |
-| **STK-05** | Assistência técnica contratada | Responsável de manutenção | **Mantém** o equipamento físico. É afetada pela forma como o sistema sinaliza avarias e retira equipamento de circulação. |
-| **STK-06** | Conselho pedagógico | Stakeholder externo | **É afetado**: aprova o regulamento de empréstimo e é a instância a que um requisitante recorre se contestar uma penalização. |
-| **STK-07** | Equipa de desenvolvimento | Equipa de desenvolvimento | Especifica, decide e responde pelo que é construído. |
+> Os stakeholders são fictícios. Nenhum corresponde a uma pessoa real.
 
 ---
 
-## 2. Classificação
+## 1. Identificação e classificação
 
-| ID | Stakeholder | Posição | Influência | Interesse | Função |
-|---|---|---|---|---|---|
-| STK-01 | Requisitante | Interno | Baixa | Direto | Negócio |
-| STK-02 | Técnico de balcão | Interno | Média | Direto | Suporte |
-| STK-03 | Gestor do parque | Interno | Alta | Direto | Negócio |
-| STK-04 | Direção dos serviços | Interno | Alta | Indireto | Negócio |
-| STK-05 | Assistência técnica contratada | Externo | Baixa | Indireto | Suporte |
-| STK-06 | Conselho pedagógico | Interno | Alta | Indireto | Legal |
-| STK-07 | Equipa de desenvolvimento | Externo | Média | Direto | Técnica |
+Critério: quem **usa, paga, gere, mantém ou é afetado** pelo sistema.
 
-- **Posição** é lida face à organização onde o sistema é implantado: internos os serviços e quem a eles pertence, externos a assistência contratada e a equipa de projeto.
-- **Interesse** direto significa impacto operacional enquanto que o indireto significa impacto estratégico ou normativo.
+| ID | Stakeholder | Categoria | Relação | Posição | Influência | Interesse | Função |
+|---|---|---|---|---|---|---|---|
+| STK-01 | Requisitante | Utilizador final | Usa | Interno | Baixa | Direto | Negócio |
+| STK-02 | Técnico de balcão | Utilizador final | Usa | Interno | Média | Direto | Suporte |
+| STK-03 | Gestor do parque | Cliente | Gere | Interno | Alta | Direto | Negócio |
+| STK-04 | Direção dos serviços | Patrocinador | Paga | Interno | Alta | Indireto | Negócio |
+| STK-05 | Assistência técnica contratada | Manutenção | Mantém | Externo | Baixa | Indireto | Suporte |
+| STK-06 | Conselho pedagógico | Externo | É afetado | Interno | Alta | Indireto | Legal |
+| STK-07 | Equipa de desenvolvimento | Desenvolvimento | Constrói | Externo | Média | Direto | Técnica |
+
+Interesse **direto** = impacto operacional; **indireto** = impacto estratégico ou normativo.
 
 ---
 
-## 3. Matriz poder–interesse
+## 2. Matriz poder–interesse
 
 |  | **Interesse baixo** | **Interesse alto** |
 |---|---|---|
-| **Poder alto** | **Manter satisfeito**<br>STK-04 Direção dos serviços<br>STK-06 Conselho pedagógico | **Gerir de perto e envolver**<br>STK-03 Gestor do parque |
-| **Poder baixo** | **Monitorizar**<br>STK-05 Assistência técnica contratada | **Manter informado**<br>STK-01 Requisitante<br>STK-02 Técnico de balcão<br>STK-07 Equipa de desenvolvimento |
+| **Poder alto** | **Manter satisfeito:** STK-04, STK-06 | **Gerir de perto:** STK-03 |
+| **Poder baixo** | **Monitorizar:** STK-05 | **Manter informado:** STK-01, STK-02, STK-07 |
 
-A matriz tem dois níveis por eixo e a classificação da secção 2 tem três de influência. **Influência média fica do lado do poder baixo**, porque nem o técnico de balcão nem a equipa de desenvolvimento podem travar o sistema ou alterar a política de penalização: influenciam o *como*, não o *se*. A equipa de desenvolvimento decide como o sistema é construído, mas não a política de empréstimo, que é do cliente; é nesse sentido que tem poder baixo sobre o sistema em operação.
-
-Leitura da matriz:
-
-- **STK-03** é quem tem poder de decisão sobre o parque e, ao mesmo tempo, sofre diariamente as consequências do sistema.
-- **STK-04 e STK-06** têm poder para travar o sistema, mas não o usam no dia a dia.
-- **STK-02** tem interesse altíssimo e pouco poder formal. Se o sistema o atrapalhar contorna-o, assim como é a via mais provável de falha do sistema, mesmo que tudo o resto esteja correto.
-- **STK-05** acompanha-se com esforço mínimo, com atenção a mudanças no modo como as avarias são sinalizadas.
+Influência média conta como poder baixo: o técnico de balcão e a equipa de desenvolvimento influenciam o *como*, não o *se* nem a política de penalização.
 
 ---
 
-## 4. Necessidades e objetivos
+## 3. Necessidades e restrições
 
-### STK-01 · Requisitante
-
-- *Explícitas:* saber o que está disponível; requisitar sem processo moroso; conhecer o prazo de devolução; saber se tem penalização ativa e até quando.
-- *Implícita:* que a penalização dependa apenas da regra e não de quem o atende.
-- *Restrição que impõe:* não aceita ser penalizado sem conseguir saber porquê.
-
-### STK-02 · Técnico de balcão
-
-- *Explícitas:* registar levantamentos e devoluções em poucos passos; ver o estado do equipamento no momento do atendimento; retirar de circulação equipamento avariado sem esperar por autorização.
-- *Implícita:* não ser obrigado a decidir sozinho os casos duvidosos como atraso limítrofe, kit incompleto, equipamento devolvido com dano.
-- *Restrição que impõe:* o registo tem de ser mais rápido do que o papel, ou é abandonado.
-
-### STK-03 · Gestor do parque de equipamentos
-
-- *Explícitas:* ter o estado real e único de cada equipamento a qualquer momento; obter a lista de requisições em atraso sem a construir à mão; consultar o histórico de uso de um equipamento.
-- *Implícita:* que o sistema nunca perca o registo de uma devolução.
-- *Restrição que impõe:* nenhum equipamento em manutenção pode voltar a ser emprestado.
-
-### STK-04 · Direção dos serviços
-
-- *Explícitas:* reduzir perdas e devoluções fora de prazo; penalização uniforme para todos; poder justificar qualquer decisão tomada.
-- *Implícita:* poder ajustar prazos e valores de penalização sem mandar reescrever o sistema.
-- *Restrição que impõe:* a regra de penalização tem de estar conforme o regulamento aprovado.
-
-### STK-05 · Assistência técnica contratada
-
-- *Explícita:* saber que equipamento está sinalizado como avariado e desde quando.
-- *Implícita:* que o equipamento não lhe chegue ainda associado a uma requisição aberta.
-- *Restrição que impõe:* equipamento em manutenção fica indisponível até ela o devolver ao serviço.
-
-### STK-06 · Conselho pedagógico
-
-- *Explícita:* que as penalizações aplicadas sejam rastreáveis até ao regulamento.
-- *Implícita:* que exista registo suficiente para instruir uma reclamação.
-- *Restrição que impõe:* a regra de penalização não pode ser alterada sem aprovação.
-
-### STK-07 · Equipa de desenvolvimento
-
-- *Explícitas:* âmbito limitado a 3 a 5 casos de uso; requisitos verificáveis; rastreabilidade mantida entre requisito, design, código e teste.
-- *Implícita:* que o código gerado por IA seja tratado como suspeito até ser verificado.
-- *Restrição que impõe:* nenhuma funcionalidade é dada como concluída sem passar nos testes desenhados a partir dos requisitos.
+| ID | Necessidades (explícitas e implícitas) | Restrição que impõe |
+|---|---|---|
+| STK-01 | Ver o disponível, requisitar sem processo moroso, conhecer prazo e penalização. Penalização igual para todos. | Não aceita ser penalizado sem saber porquê. |
+| STK-02 | Registar levantamentos e devoluções em poucos passos; ver o estado no atendimento; retirar equipamento avariado sem autorização. Não decidir sozinho os casos duvidosos. | O registo tem de ser mais rápido do que o papel. |
+| STK-03 | Estado real e único de cada equipamento; lista de atrasos sem a construir à mão; histórico de uso. Nunca perder uma devolução. | Equipamento em manutenção nunca é emprestado. |
+| STK-04 | Menos perdas e atrasos; penalização uniforme e justificável; ajustar prazos e valores sem reescrever o sistema. | A regra segue o regulamento aprovado. |
+| STK-05 | Saber que equipamento está avariado e desde quando; recebê-lo sem requisição aberta. | Equipamento em manutenção fica indisponível até ela o devolver. |
+| STK-06 | Penalizações rastreáveis até ao regulamento; registo suficiente para instruir reclamações. | A regra não muda sem aprovação. |
+| STK-07 | Âmbito de 3 a 5 casos de uso; requisitos verificáveis; rastreabilidade; código de IA tratado como suspeito até verificado. | Nada está concluído sem passar nos testes desenhados a partir dos requisitos. |
 
 ---
 
-## 5. Conflito previsível
+## 4. Conflito previsível (risco R7)
 
-**STK-02 (Técnico de balcão) × STK-03 (Gestor do parque de equipamentos)**
+**STK-02 × STK-03.** O técnico quer aceitar devoluções em atraso sem penalização quando a justificação lhe parece razoável. O gestor quer a regra sem exceções, porque a uniformidade dá efeito dissuasor e lhe permite justificar decisões à direção e ao conselho. Os objetivos são incompatíveis.
 
-O técnico de balcão quer poder aceitar uma devolução em atraso **sem aplicar penalização**, quando o requisitante apresenta uma justificação que lhe parece razoável. O gestor do parque quer a regra aplicada **sem exceções**, porque é a uniformidade que dá à penalização efeito dissuasor e é ela que lhe permite justificar as decisões perante a direção e perante o conselho pedagógico.
+**Mediação da equipa.**
+- A penalização é aplicada automaticamente, sem exceção no atendimento.
+- O técnico regista a devolução com um campo de **observação livre**.
+- O gestor pode **anular a penalização a posteriori**, com registo de quem e porquê.
 
-Os dois objetivos são incompatíveis: ou existe discricionariedade no atendimento, ou não existe.
-
-**Mediação proposta pela equipa de desenvolvimento.** A penalização é aplicada automaticamente pelo sistema, sem exceção no momento do atendimento, o que satisfaz STK-03, STK-04 e STK-06. Em compensação, o sistema regista a devolução com um campo de observação livre preenchido pelo técnico, e a penalização é **anulável a posteriori** por STK-03, com registo de quem a anulou e porquê. O técnico deixa de ter de decidir sozinho, mas a sua observação não se perde.
-
-Esta decisão tem consequência direta no âmbito: a anulação de penalização é uma funcionalidade nova, que entra no backlog com prioridade baixa e **não** está entre os primeiros casos de uso a implementar. Enquanto não existir, a penalização é irreversível dentro do sistema.
-
-O conflito está inscrito no registo de riscos como **R7**, do tipo *Conflito de stakeholders*.
+Consequência no âmbito: a anulação (HU-13) entra no backlog como Won't. Enquanto não existir, a penalização é irreversível no sistema. A decisão não se reabre sem novo registo.
 
 ---
 
-## 6. Estratégia de comunicação
+## 5. Comunicação
 
-| ID | Stakeholder | Canal | Frequência | Linguagem |
-|---|---|---|---|---|
-| STK-01 | Requisitante | Sessões de teste de aceitação | A cada incremento | Operacional |
-| STK-02 | Técnico de balcão | Reuniões curtas no local de trabalho e testes de usabilidade | Semanal | Operacional |
-| STK-03 | Gestor do parque | Reunião de acompanhamento e demonstração do incremento | Semanal | Operacional e técnica |
-| STK-04 | Direção dos serviços | Relatório de progresso | No fim de cada iteração | Estratégica |
-| STK-05 | Assistência técnica contratada | Email e documentação | Quando necessário | Técnica e formal |
-| STK-06 | Conselho pedagógico | Documento formal com a regra de penalização implementada | Uma vez, antes da entrada em serviço | Legal e formal |
-| STK-07 | Equipa de desenvolvimento | Reuniões técnicas e revisão de pull requests | Diária | Técnica |
+| ID | Canal | Frequência |
+|---|---|---|
+| STK-01 | Sessões de teste de aceitação | A cada incremento |
+| STK-02 | Reuniões curtas no local e testes de usabilidade | Semanal |
+| STK-03 | Reunião de acompanhamento e demonstração | Semanal |
+| STK-04 | Relatório de progresso | Fim de cada iteração |
+| STK-05 | Email e documentação | Quando necessário |
+| STK-06 | Documento formal com a regra de penalização | Uma vez, antes da entrada em serviço |
+| STK-07 | Reuniões técnicas e revisão de pull requests | Diária |
 
----
-
-## 7. Manutenção deste registo
-
-Este documento é revisto no início de cada entrega seguinte e sempre que o âmbito mudar, em particular quando chegar a alteração de requisitos de janeiro.
+Este registo é revisto no início de cada entrega e quando a alteração de requisitos chegar.
