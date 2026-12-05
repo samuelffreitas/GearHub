@@ -8,14 +8,11 @@
 
 ## 1. Como ler este documento
 
-Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclusões de [`visao.md`](visao.md). Nenhum requisito entra sem fonte: o campo **Fonte** identifica o stakeholder que o pede e a história do backlog de onde vem. Um requisito sem fonte identificável é invenção e é rejeitado, com registo em [`requisitos-rejeitados.md`](requisitos-rejeitados.md).
+Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclusões de [`visao.md`](visao.md).
 
 - **RF** requisito funcional · **RNF** requisito não funcional.
-- Os identificadores são estáveis: se a prioridade mudar, muda a classificação, não o ID.
-- A ligação de cada requisito ao caso de uso que o realiza está em [`rastreabilidade.md`](rastreabilidade.md), e só lá, para não haver duas versões da mesma informação.
+- A ligação de cada requisito ao caso de uso que o realiza está em [`rastreabilidade.md`](rastreabilidade.md).
 - Os estados do equipamento usados nos critérios são os da máquina de estados: **Disponível**, **Pedido pendente**, **Reservado**, **Em empréstimo**, **Em atraso** e **Em manutenção**.
-
-**Repartição dos identificadores:** RF01 e RF02 (Samuel) · RF03 e RF04 (João) · RF05 e RF06 (Ricardo) · RNF01 a RNF04 (Ricardo).
 
 ---
 
@@ -33,7 +30,7 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 - Dado um equipamento em estado **Em manutenção**, quando o requisitante consulta a lista de disponíveis, então esse equipamento não aparece.
 - Dado um kit cujos componentes estão todos disponíveis, quando o requisitante consulta a lista, então o kit aparece como **uma unidade indivisível**, e não como componentes soltos.
 
-> A terceira condição existe porque a devolução parcial de kits está fora do âmbito (`visao.md` §3): se o kit aparecesse aos pedaços na consulta, o requisitante poderia pedir meio kit.
+> A terceira condição existe porque a devolução parcial de kits está fora do âmbito (`visao.md` §3)
 
 ---
 
@@ -49,7 +46,7 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 - Dado um requisitante com **penalização ativa**, quando tenta submeter uma requisição, então o sistema recusa e indica a data em que a penalização termina.
 - Dado um equipamento em estado **Em manutenção**, quando o requisitante tenta requisitá-lo, então o sistema recusa, porque a transição Em manutenção → Pedido pendente não existe.
 
-> O segundo critério é o que torna a penalização observável: sem ele, a penalização fica registada mas não produz efeito nenhum (história HU-08). A data que o sistema indica depende da **duração do bloqueio**, um dos seis parâmetros ainda por fixar com o cliente (`riscos.md` §4, risco R5) — o requisito fixa o comportamento, não o valor.
+> Sem o segundo critério, a penalização fica registada mas não produz efeito nenhum (história HU-08).
 
 ---
 
