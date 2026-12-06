@@ -1,7 +1,7 @@
 # Casos de uso
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Entrega:** E2 — Casos de uso · 6 de dezembro de 2026
 
 ---
@@ -54,8 +54,8 @@ Ges -- UC05
 | UC01 | Requisitar equipamento | Requisitante | RF01, RF02 | HU-01, HU-02, HU-08 | Disponível → Pedido pendente |
 | UC02 | Decidir requisição | Técnico de balcão | RF03 | HU-03 | Pedido pendente → Reservado ou Disponível |
 | UC03 | Registar levantamento | Técnico de balcão | RF04 | HU-04 | Reservado → Em empréstimo |
-| UC04 | Registar devolução | Técnico de balcão | RF05 *(a confirmar)* | HU-05, HU-07 | Em empréstimo ou Em atraso → Disponível |
-| UC05 | Consultar requisições em atraso | Gestor do parque | RF06 *(a confirmar)* | HU-06 | Em empréstimo → Em atraso |
+| UC04 | Registar devolução | Técnico de balcão | RF05 | HU-05, HU-07 | Em empréstimo ou Em atraso → Disponível |
+| UC05 | Consultar requisições em atraso | Gestor do parque | RF06 | HU-06 | Em empréstimo → Em atraso |
 
 A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só serve para requisitar. HU-09 (Should) e HU-10 a HU-13 ficam fora dos cinco casos de uso.
 
@@ -135,12 +135,54 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 
 > **D** (duração do empréstimo, em dias) ainda não está decidido (`riscos.md` §4). Os fluxos usam o símbolo até o cliente o fixar.
 
-### UC04 · Registar devolução *(a completar quando o RF05 estiver fechado)*
+### UC04 · Registar devolução
 
-Ator: Técnico de balcão · Histórias: HU-05, HU-07 · Requisitos: RF05 *(a confirmar)*.
-Por escrever: pré-condição, fluxo principal (devolução a tempo), fluxo alternativo da devolução em atraso, outros fluxos alternativos e pós-condições.
+| Campo | Conteúdo |
+|---|---|
+| **Ator principal** | Técnico de balcão |
+| **Objetivo** | Encerrar o empréstimo, devolver o equipamento ao catálogo e penalizar o atraso, se houver. |
+| **Pré-condição** | Existe um equipamento em estado **Em empréstimo** ou **Em atraso**. |
+| **Pós-condição (a tempo)** | O equipamento está **Disponível**, a data de devolução está registada e o requisitante não ganha penalização. |
+| **Pós-condição (em atraso)** | O equipamento está **Disponível** e o requisitante tem um bloqueio de **n × K** dias, que identifica a requisição e a data de fim. |
+| **Pós-condição (falha)** | Nada muda: nem o estado, nem os registos, nem as penalizações. |
+| **Requisitos** | RF05 |
 
-### UC05 · Consultar requisições em atraso *(a completar quando o RF06 estiver fechado)*
+**Fluxo principal (devolução a tempo)**
+1. O técnico seleciona o empréstimo do equipamento ou kit a devolver.
+2. O técnico regista a devolução e, se quiser, uma observação sobre o estado do equipamento.
+3. O sistema verifica que a devolução acontece até ao dia do prazo, inclusive.
+4. O sistema regista a data de devolução, guarda a observação se estiver preenchida e passa o equipamento a **Disponível**.
 
-Ator: Gestor do parque · Histórias: HU-06 · Requisitos: RF06 *(a confirmar)*.
-Por escrever: pré-condição, fluxo principal, fluxos alternativos e pós-condições.
+**Fluxos alternativos**
+- **3a.** A devolução acontece **n** dias depois do prazo: o sistema regista o atraso, passa o equipamento a **Disponível** e aplica ao requisitante um bloqueio de **n × K** dias. Uma observação preenchida não dispensa o bloqueio.
+- **2a.** O kit está incompleto: o sistema recusa a devolução, o equipamento mantém-se Em empréstimo ou Em atraso e não há penalização nova.
+- **2b.** O empréstimo já foi devolvido: o equipamento está Disponível, o sistema recusa e não cria uma segunda penalização.
+- **2c.** O equipamento está em **Pedido pendente** ou **Reservado**: o sistema recusa, porque não houve levantamento. A passagem de Pedido pendente a Disponível existe, mas é a recusa do UC02 e não uma devolução; a de Reservado a Disponível não existe na máquina de estados.
+- **2d.** O equipamento está **Em manutenção**: o sistema recusa, porque não está emprestado. A passagem de Em manutenção a Disponível é da HU-09, fora destes cinco casos de uso.
+
+> **K** (dias de bloqueio por dia de atraso) ainda não está decidido (`riscos.md` §4). Os fluxos usam o símbolo até o cliente o fixar. A contagem segue a hipótese de trabalho registada na mesma secção: o atraso começa no dia **seguinte** ao do prazo.
+
+### UC05 · Consultar requisições em atraso
+
+| Campo | Conteúdo |
+|---|---|
+| **Ator principal** | Gestor do parque |
+| **Objetivo** | Saber que empréstimos passaram do prazo e ainda não foram devolvidos. |
+| **Pré-condição** | O gestor está identificado no sistema (dados fictícios). |
+| **Pós-condição (sucesso)** | A lista mostra todos os empréstimos não devolvidos cujo prazo já passou, e cada um desses equipamentos está em **Em atraso**. |
+| **Pós-condição (falha)** | Nada muda, nem os estados, nem os registos. |
+| **Requisitos** | RF06 |
+
+**Fluxo principal**
+1. O gestor pede a lista de requisições em atraso.
+2. O sistema procura os empréstimos não devolvidos cujo prazo terminou no dia anterior ou antes.
+3. O sistema passa esses equipamentos de **Em empréstimo** a **Em atraso**.
+4. O sistema mostra a lista, com o requisitante, o equipamento ou kit, o prazo e os dias de atraso em cada linha.
+
+**Fluxos alternativos**
+- **2a.** Nenhum empréstimo passou do prazo: o sistema mostra uma lista vazia com uma mensagem informativa, sem erro, e nenhum estado muda.
+- **2b.** O prazo de um empréstimo termina hoje: fica fora da lista e continua **Em empréstimo**, porque o atraso só conta a partir do dia seguinte.
+- **2c.** Um empréstimo que esteve em atraso já foi devolvido: fica fora da lista, porque o equipamento está **Disponível**.
+- **3a.** O equipamento já ficou **Em atraso** numa consulta anterior: aparece na lista e o estado não muda.
+
+> A consulta nunca aplica penalizações. O bloqueio do requisitante nasce da devolução (RF05, UC04), e não de alguém olhar para a lista.
