@@ -85,12 +85,79 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 
 ---
 
-### RF05 e RF06 · a preencher pelo Ricardo
+### RF05 · Registar a devolução e aplicar penalização por atraso
+
+**Descrição** — O técnico deve poder registar a devolução de um equipamento ou kit emprestado.
+**Fonte** — STK-02 e STK-03 · HU-05 e HU-07
+**Prioridade** — Must
+
+**Critérios de aceitação**
+
+- Numa devolução válida, o sistema regista a data, torna o equipamento **Disponível** e guarda a observação, se preenchida.
+- Até ao dia do prazo, inclusive, não há penalização. Com **n** dias de atraso, o sistema regista o atraso e aplica automaticamente **n × K** dias de bloqueio ao requisitante. A penalização identifica a requisição e a data de fim. A observação não dispensa o bloqueio.
+- O sistema recusa devoluções repetidas, de kits incompletos ou de equipamentos fora dos estados **Em empréstimo** e **Em atraso**. Os registos ficam inalterados.
+
+> **K** é o número de dias de bloqueio por dia de atraso. Ver [registo de riscos](riscos.md), secção 4.
+
+---
+
+### RF06 · Identificar e consultar requisições em atraso
+
+**Descrição** — O gestor deve poder consultar os empréstimos que estão em atraso e ainda não foram devolvidos.
+**Fonte** — STK-03 Gestor do parque · HU-06
+**Prioridade** — Must
+
+**Critérios de aceitação**
+
+- Até ao próprio dia do prazo, o empréstimo não aparece na lista de atrasos. A partir do dia seguinte, se ainda não foi devolvido, passa a **Em atraso** quando a lista é consultada.
+- Cada linha indica o requisitante, o equipamento ou kit, o prazo e os dias de atraso.
+- Requisições já devolvidas ficam fora da lista. Se não houver atrasos, o sistema apresenta uma lista vazia e uma mensagem. A consulta não aplica penalizações (RF05).
 
 ---
 
 ## 3. Requisitos não funcionais
 
-### RNF01 a RNF04 · a preencher pelo Ricardo
+### RNF01 · Tempo de resposta das consultas
 
-Cada um com métrica: um requisito não funcional sem número não é verificável.
+**Descrição** — As consultas de disponibilidade e de atrasos devem responder em até **2 segundos** em pelo menos **95% dos pedidos**.
+**Fonte** — STK-01 e STK-03 · HU-01 e HU-06
+**Prioridade** — Must
+**Casos de uso** — UC01 e UC05
+
+**Critério de aceitação**
+
+- No ambiente de demonstração, com 100 equipamentos ou kits e 500 requisições fictícias, 5 utilizadores em simultâneo fazem 20 pedidos cada. Para cada tipo de consulta, pelo menos 95 dos 100 pedidos apresentam o resultado completo em até 2 segundos. Os valores são uma proposta de ensaio.
+
+### RNF02 · Persistência dos registos
+
+**Descrição** — O sistema deve conservar os registos confirmados após um reinício.
+**Fonte** — STK-03 Gestor do parque · HU-02 a HU-07
+**Prioridade** — Must
+**Casos de uso** — UC01 a UC05
+
+**Critério de aceitação**
+
+- Após um encerramento normal ou uma interrupção da aplicação, o reinício conserva todos os registos confirmados sem perdas, alterações indevidas ou duplicações.
+
+### RNF03 · Integridade dos registos
+
+**Descrição** — Cada operação deve guardar todas as alterações associadas ou nenhuma.
+**Fonte** — STK-03 Gestor do parque · risco R1
+**Prioridade** — Must
+**Casos de uso** — UC01 a UC04
+
+**Critérios de aceitação**
+
+- De dois pedidos simultâneos para o mesmo equipamento disponível, só um é aceite. Duas tentativas simultâneas de devolver o mesmo empréstimo em atraso produzem uma só devolução e uma só penalização.
+- Se falhar uma gravação durante uma operação, os registos ficam como estavam antes dela.
+
+### RNF04 · Controlo de acesso por papel
+
+**Descrição** — Só o técnico decide pedidos e regista levantamentos e devoluções. Só o gestor consulta a lista global de atrasos. O requisitante submete pedidos em seu nome.
+**Fonte** — Visão do sistema, secção 2 · STK-01 a STK-03
+**Prioridade** — Must
+**Casos de uso** — UC01 a UC05
+
+**Critério de aceitação**
+
+- Com utilizadores fictícios dos três papéis, todas as tentativas sem permissão são recusadas, sem alterar registos nem apresentar dados protegidos.
