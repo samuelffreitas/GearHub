@@ -1,7 +1,7 @@
 # Análise de stakeholders
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Versão:** E2 — 6 de dezembro de 2026
 
 > Os stakeholders são fictícios. Nenhum corresponde a uma pessoa real.

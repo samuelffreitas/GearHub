@@ -1,7 +1,7 @@
 # Definition of Done
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Versão:** E2 — 6 de dezembro de 2026
 
 ---

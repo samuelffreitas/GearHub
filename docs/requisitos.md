@@ -1,7 +1,7 @@
 # Requisitos
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Entrega:** E2 — Requisitos · 6 de dezembro de 2026
 
 ---
@@ -144,12 +144,13 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 **Descrição** — Cada operação deve guardar todas as alterações associadas ou nenhuma.
 **Fonte** — STK-03 Gestor do parque · risco R1
 **Prioridade** — Must
-**Casos de uso** — UC01 a UC04
+**Casos de uso** — UC01 a UC05
 
 **Critérios de aceitação**
 
 - De dois pedidos simultâneos para o mesmo equipamento disponível, só um é aceite. Duas tentativas simultâneas de devolver o mesmo empréstimo em atraso produzem uma só devolução e uma só penalização.
 - Se falhar uma gravação durante uma operação, os registos ficam como estavam antes dela.
+- Se uma consulta de atrasos decorrer ao mesmo tempo que a devolução do mesmo empréstimo, o equipamento fica **Disponível**. A consulta não escreve **Em atraso** sobre uma devolução já registada, porque a transição Disponível → Em atraso não existe.
 
 ### RNF04 · Controlo de acesso por papel
 
