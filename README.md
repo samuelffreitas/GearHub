@@ -21,7 +21,7 @@ Cada elemento trabalha no seu ramo, com commits próprios. Todo o código entra 
 
 ## Ferramentas de IA (`riscos.md`, R8)
 
-**Principal:** GitHub Copilot / Claude · **Contingência:** ChatGPT / Gemini
+**Principal:** GitHub Copilot / Claude / Codex · **Contingência:** ChatGPT / Gemini
 
 Nada gerado por IA é integrado sem revisão humana, validação face às exclusões de âmbito (`visao.md`) e execução dos testes desenhados antes pelo grupo.
 
