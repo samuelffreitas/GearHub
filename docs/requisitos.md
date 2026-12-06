@@ -85,7 +85,41 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 
 ---
 
-### RF05 e RF06 · a preencher pelo Ricardo
+### RF05 · Registar a devolução e aplicar penalização por atraso
+
+**Descrição** — O sistema deve permitir ao técnico de balcão registar a devolução de um equipamento ou kit em estado Em empréstimo ou Em atraso, registando a data de devolução e colocando-o em Disponível. Quando a devolução ocorre depois do prazo, deve registar os dias de atraso e aplicar automaticamente a penalização prevista, sem opção de dispensa pelo técnico.
+**Fonte** — STK-02 Técnico de balcão e STK-03 Gestor do parque · histórias HU-05 e HU-07 do backlog
+**Prioridade** — Must
+
+**Critérios de aceitação**
+
+- Dado um equipamento em **Em empréstimo**, quando o técnico regista a devolução antes do prazo ou no próprio dia do prazo, então a data de devolução fica registada, o equipamento passa a **Disponível** e não é criada penalização.
+- Dado um empréstimo ainda não devolvido com **n** dias de atraso (n ≥ 1), quando o técnico regista a devolução, então o sistema regista a data de devolução e os dias de atraso (data de devolução − prazo), coloca o equipamento em **Disponível** e cria automaticamente uma penalização de **n × K** dias de bloqueio. Com um dia de atraso, são aplicados **K** dias de bloqueio. O atraso é calculado a partir das datas, mesmo que o estado ainda esteja em **Em empréstimo**.
+- Dada uma penalização aplicada na devolução, quando a operação termina, então ficam registados o requisitante, a requisição, os dias de atraso e a data de fim do bloqueio, sem opção de dispensar a penalização no atendimento.
+- Dado um equipamento em **Disponível**, **Pedido pendente**, **Reservado** ou **Em manutenção**, quando o técnico tenta registar a devolução, então o sistema recusa a operação e mantém os registos inalterados.
+- Dada uma requisição já devolvida, quando o técnico tenta registar novamente a devolução, então o sistema recusa, mantém a data de devolução original e não cria uma segunda penalização.
+- Dado um kit em empréstimo ou em atraso, quando o técnico regista a devolução, então o registo abrange o kit inteiro; se tentar registar apenas parte dos componentes, o sistema recusa e mantém os registos inalterados.
+- Dada uma devolução válida, quando o técnico preenche a observação livre, então o texto fica guardado com a devolução. Quando não preenche a observação, a devolução também é aceite. A observação não dispensa nem altera a penalização prevista.
+
+> **Parâmetros:** n representa os dias de atraso e K os dias de bloqueio por dia de atraso. Os parâmetros e as regras de contagem estão centralizados em [`riscos.md`](riscos.md), secção 4.
+
+---
+
+### RF06 · Identificar e consultar requisições em atraso
+
+**Descrição** — O sistema deve permitir ao gestor do parque consultar as requisições cujo equipamento ou kit ainda não foi devolvido e cujo prazo de devolução foi ultrapassado. Na consulta, deve identificar os equipamentos em atraso, atualizando o estado de Em empréstimo para Em atraso quando aplicável, e apresentar os dados necessários ao acompanhamento.
+**Fonte** — STK-03 Gestor do parque · história HU-06 do backlog
+**Prioridade** — Must
+
+**Critérios de aceitação**
+
+- Dado um equipamento em **Em empréstimo** com prazo na data X, quando o gestor consulta os atrasos antes de X ou no próprio dia X, então a requisição não aparece na lista e o equipamento mantém o estado **Em empréstimo**.
+- Dado um equipamento ainda não devolvido com prazo na data X, quando o gestor consulta os atrasos no dia seguinte a X, então o equipamento passa de **Em empréstimo** para **Em atraso** e a requisição aparece na lista. Nas consultas seguintes, permanece na lista enquanto não for devolvido.
+- Dada uma requisição em atraso, quando o gestor consulta a lista, então a respetiva linha apresenta o requisitante, o equipamento ou kit, o prazo de devolução e os dias de atraso, calculados pela diferença entre a data da consulta e o prazo, segundo as regras de contagem de `riscos.md` §4.
+- Dado um equipamento em **Disponível**, **Pedido pendente**, **Reservado** ou **Em manutenção**, quando o gestor consulta os atrasos, então a consulta não o coloca em **Em atraso**. Uma requisição já devolvida não aparece na lista, mesmo que a devolução tenha ocorrido depois do prazo.
+- Dado que não existem requisições em atraso, quando o gestor consulta a lista, então o sistema apresenta uma lista vazia e uma mensagem a indicar que não existem atrasos, sem erro.
+
+> A consulta identifica os atrasos; a penalização por devolução em atraso é aplicada no RF05, quando a devolução é registada.
 
 ---
 
