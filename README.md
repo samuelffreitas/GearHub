@@ -30,3 +30,5 @@ Nada gerado por IA é integrado sem revisão humana, validação face às exclus
 ## Documentação
 
 [`visao`](docs/visao.md) · [`stakeholders`](docs/stakeholders.md) · [`riscos`](docs/riscos.md) · [`processo`](docs/processo.md) (com calendário) · [`backlog`](docs/backlog.md) · [`dod`](docs/dod.md)
+
+**E2:** [`requisitos`](docs/requisitos.md) · [`casos-de-uso`](docs/casos-de-uso.md) · [`rastreabilidade`](docs/rastreabilidade.md) · [`requisitos-rejeitados`](docs/requisitos-rejeitados.md)
