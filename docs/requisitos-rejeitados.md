@@ -3,9 +3,9 @@
 **E2 · Ferramenta de IA:** Codex
 
 1. **Contexto.** O GearHub gere empréstimos, devoluções e atrasos. Usámos o [backlog](backlog.md) e a [secção 3 da visão](visao.md#3-fora-do-âmbito) para verificar o que cabe no projeto.
-2. **Gerar.** A IA-01 vem do critério original do RNF04 (commit `88a2624`). O Codex gerou as outras quatro propostas para esta revisão.
+2. **Gerar.** Reunimos cinco propostas do Codex sobre permissões, avisos, devoluções e atrasos. A IA-01 vem do critério original do RNF04 (commit `88a2624`).
 3. **Criticar.** Comparámos cada proposta com a visão e o backlog e verificámos se dava para a testar.
-4. **Decidir.** A tabela regista duas rejeições e três reescritas para revisão pelo grupo.
+4. **Decidir.** A tabela regista duas rejeições e três reescritas propostas.
 
 | ID | Texto original da IA | Decisão | Razão | Versão final |
 |---|---|---|---|---|
