@@ -1,6 +1,11 @@
 # Requisitos rejeitados ou reescritos
 
-**E2 · Ferramenta de IA:** Codex
+**Domínio:** Empréstimo de equipamentos
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
+**Entrega:** E2 — Requisitos rejeitados · 6 de dezembro de 2026
+**Ferramenta de IA:** Codex
+
+---
 
 1. **Contexto.** O GearHub gere empréstimos, devoluções e atrasos. Usámos o [backlog](backlog.md) e a [secção 3 da visão](visao.md#3-fora-do-âmbito) para verificar o que cabe no projeto.
 2. **Gerar.** Reunimos cinco propostas do Codex sobre permissões, avisos, devoluções e atrasos. A IA-01 vem do critério original do RNF04 (commit `88a2624`).

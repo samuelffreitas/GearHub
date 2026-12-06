@@ -1,7 +1,7 @@
 # Requisitos
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Entrega:** E2 — Requisitos · 6 de dezembro de 2026
 
 ---

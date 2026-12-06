@@ -2,14 +2,14 @@
 
 Projeto de Engenharia de Software: catálogo, requisições, levantamentos, devoluções, atrasos e penalizações de equipamentos e kits.
 
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Versão:** E2 — 6 de dezembro de 2026 (E1 entregue a 22 de novembro de 2026)
 
 ---
 
 ## Trabalho em equipa
 
-| Área do backlog | Histórias | Responsável *(a confirmar)* |
+| Área do backlog | Histórias | Responsável |
 |---|---|---|
 | Catálogo e Estado | HU-01, 09, 11, 12 | Ricardo |
 | Requisição e Movimento | HU-02, 03, 04, 05, 10 | Samuel |
@@ -29,4 +29,6 @@ Nada gerado por IA é integrado sem revisão humana, validação face às exclus
 
 ## Documentação
 
-[`visao`](docs/visao.md) · [`stakeholders`](docs/stakeholders.md) · [`riscos`](docs/riscos.md) · [`processo`](docs/processo.md) (com calendário) · [`backlog`](docs/backlog.md) · [`dod`](docs/dod.md)
+**E1 · Visão e plano** — [`visao`](docs/visao.md) · [`stakeholders`](docs/stakeholders.md) · [`riscos`](docs/riscos.md) · [`processo`](docs/processo.md) (com calendário) · [`backlog`](docs/backlog.md) · [`dod`](docs/dod.md)
+
+**E2 · Requisitos e casos de uso** — [`requisitos`](docs/requisitos.md) · [`casos-de-uso`](docs/casos-de-uso.md) · [`rastreabilidade`](docs/rastreabilidade.md) · [`requisitos-rejeitados`](docs/requisitos-rejeitados.md)

@@ -1,7 +1,7 @@
 # Visão do sistema
 
 **Domínio:** Empréstimo de equipamentos
-**Grupo:** Samuel Freitas, João Oliveira e Ricardo · **Turma:** A
+**Grupo:** Samuel Freitas, João Oliveira e Ricardo Lima · **Turma:** A
 **Versão:** E2 — 6 de dezembro de 2026
 
 > Todos os dados de utilizadores, equipamentos e requisições usados em exemplos, testes e demonstrações são fictícios.
