@@ -87,39 +87,31 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 
 ### RF05 · Registar a devolução e aplicar penalização por atraso
 
-**Descrição** — O sistema deve permitir ao técnico de balcão registar a devolução de um equipamento ou kit em estado Em empréstimo ou Em atraso, registando a data de devolução e colocando-o em Disponível. Quando a devolução ocorre depois do prazo, deve registar os dias de atraso e aplicar automaticamente a penalização prevista, sem opção de dispensa pelo técnico.
-**Fonte** — STK-02 Técnico de balcão e STK-03 Gestor do parque · histórias HU-05 e HU-07 do backlog
+**Descrição** — O técnico deve poder registar a devolução de um equipamento ou kit emprestado.
+**Fonte** — STK-02 e STK-03 · HU-05 e HU-07
 **Prioridade** — Must
 
 **Critérios de aceitação**
 
-- Dado um equipamento em **Em empréstimo**, quando o técnico regista a devolução antes do prazo ou no próprio dia do prazo, então a data de devolução fica registada, o equipamento passa a **Disponível** e não é criada penalização.
-- Dado um empréstimo ainda não devolvido com **n** dias de atraso (n ≥ 1), quando o técnico regista a devolução, então o sistema regista a data de devolução e os dias de atraso (data de devolução − prazo), coloca o equipamento em **Disponível** e cria automaticamente uma penalização de **n × K** dias de bloqueio. Com um dia de atraso, são aplicados **K** dias de bloqueio. O atraso é calculado a partir das datas, mesmo que o estado ainda esteja em **Em empréstimo**.
-- Dada uma penalização aplicada na devolução, quando a operação termina, então ficam registados o requisitante, a requisição, os dias de atraso e a data de fim do bloqueio, sem opção de dispensar a penalização no atendimento.
-- Dado um equipamento em **Disponível**, **Pedido pendente**, **Reservado** ou **Em manutenção**, quando o técnico tenta registar a devolução, então o sistema recusa a operação e mantém os registos inalterados.
-- Dada uma requisição já devolvida, quando o técnico tenta registar novamente a devolução, então o sistema recusa, mantém a data de devolução original e não cria uma segunda penalização.
-- Dado um kit em empréstimo ou em atraso, quando o técnico regista a devolução, então o registo abrange o kit inteiro; se tentar registar apenas parte dos componentes, o sistema recusa e mantém os registos inalterados.
-- Dada uma devolução válida, quando o técnico preenche a observação livre, então o texto fica guardado com a devolução. Quando não preenche a observação, a devolução também é aceite. A observação não dispensa nem altera a penalização prevista.
+- Numa devolução válida, o sistema regista a data, torna o equipamento **Disponível** e guarda a observação, se preenchida.
+- Até ao dia do prazo, inclusive, não há penalização. Com **n** dias de atraso, o sistema regista o atraso e aplica automaticamente **n × K** dias de bloqueio ao requisitante. A penalização identifica a requisição e a data de fim. A observação não dispensa o bloqueio.
+- O sistema recusa devoluções repetidas, de kits incompletos ou de equipamentos fora dos estados **Em empréstimo** e **Em atraso**. Os registos ficam inalterados.
 
-> **Parâmetros:** n representa os dias de atraso e K os dias de bloqueio por dia de atraso. Os parâmetros e as regras de contagem estão centralizados em [`riscos.md`](riscos.md), secção 4.
+> **K** é o número de dias de bloqueio por dia de atraso. Ver [registo de riscos](riscos.md), secção 4.
 
 ---
 
 ### RF06 · Identificar e consultar requisições em atraso
 
-**Descrição** — O sistema deve permitir ao gestor do parque consultar as requisições cujo equipamento ou kit ainda não foi devolvido e cujo prazo de devolução foi ultrapassado. Na consulta, deve identificar os equipamentos em atraso, atualizando o estado de Em empréstimo para Em atraso quando aplicável, e apresentar os dados necessários ao acompanhamento.
-**Fonte** — STK-03 Gestor do parque · história HU-06 do backlog
+**Descrição** — O gestor deve poder consultar os empréstimos que estão em atraso e ainda não foram devolvidos.
+**Fonte** — STK-03 Gestor do parque · HU-06
 **Prioridade** — Must
 
 **Critérios de aceitação**
 
-- Dado um equipamento em **Em empréstimo** com prazo na data X, quando o gestor consulta os atrasos antes de X ou no próprio dia X, então a requisição não aparece na lista e o equipamento mantém o estado **Em empréstimo**.
-- Dado um equipamento ainda não devolvido com prazo na data X, quando o gestor consulta os atrasos no dia seguinte a X, então o equipamento passa de **Em empréstimo** para **Em atraso** e a requisição aparece na lista. Nas consultas seguintes, permanece na lista enquanto não for devolvido.
-- Dada uma requisição em atraso, quando o gestor consulta a lista, então a respetiva linha apresenta o requisitante, o equipamento ou kit, o prazo de devolução e os dias de atraso, calculados pela diferença entre a data da consulta e o prazo, segundo as regras de contagem de `riscos.md` §4.
-- Dado um equipamento em **Disponível**, **Pedido pendente**, **Reservado** ou **Em manutenção**, quando o gestor consulta os atrasos, então a consulta não o coloca em **Em atraso**. Uma requisição já devolvida não aparece na lista, mesmo que a devolução tenha ocorrido depois do prazo.
-- Dado que não existem requisições em atraso, quando o gestor consulta a lista, então o sistema apresenta uma lista vazia e uma mensagem a indicar que não existem atrasos, sem erro.
-
-> A consulta identifica os atrasos; a penalização por devolução em atraso é aplicada no RF05, quando a devolução é registada.
+- Até ao próprio dia do prazo, o empréstimo não aparece na lista de atrasos. A partir do dia seguinte, se ainda não foi devolvido, passa a **Em atraso** quando a lista é consultada.
+- Cada linha indica o requisitante, o equipamento ou kit, o prazo e os dias de atraso.
+- Requisições já devolvidas ficam fora da lista. Se não houver atrasos, o sistema apresenta uma lista vazia e uma mensagem. A consulta não aplica penalizações (RF05).
 
 ---
 
@@ -127,64 +119,45 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 
 ### RNF01 · Tempo de resposta das consultas
 
-**Descrição** — As consultas de equipamentos disponíveis e de requisições em atraso devem apresentar o resultado em até **2 segundos em pelo menos 95% dos pedidos**, com **5 utilizadores simultâneos**, num conjunto de dados fictícios com **100 equipamentos/kits e 500 requisições**.
-**Fonte** — STK-01 Requisitante e STK-03 Gestor do parque · HU-01 e HU-06
+**Descrição** — As consultas de disponibilidade e de atrasos devem responder em até **2 segundos** em pelo menos **95% dos pedidos**.
+**Fonte** — STK-01 e STK-03 · HU-01 e HU-06
 **Prioridade** — Must
 **Casos de uso** — UC01 e UC05
 
-**Critérios de aceitação**
+**Critério de aceitação**
 
-- Dado o sistema no ambiente local de demonstração e o conjunto de dados indicado, quando 5 utilizadores executam 20 consultas cada à lista de equipamentos disponíveis, então pelo menos **95 das 100 consultas** apresentam o resultado completo em até **2 segundos**, medidos desde a submissão do pedido até à apresentação do resultado.
-- Dadas as mesmas condições, quando se repete a medição para a lista de requisições em atraso com utilizadores identificados como gestores, então pelo menos **95 das 100 consultas** cumprem o mesmo limite. As duas consultas são avaliadas separadamente; respostas de erro não contam como consultas bem-sucedidas.
+- No ambiente de demonstração, com 100 equipamentos ou kits e 500 requisições fictícias, 5 utilizadores em simultâneo fazem 20 pedidos cada. Para cada tipo de consulta, pelo menos 95 dos 100 pedidos apresentam o resultado completo em até 2 segundos. Os valores são uma proposta de ensaio.
 
-> Os limites são uma proposta de engenharia para a escala pequena do projeto e para permitir um ensaio local reproduzível; não correspondem a uma medição existente nem a valores impostos pelo docente. O relatório do ensaio regista hardware, sistema operativo, versão da aplicação, dados usados e tempos individuais. Estes números caracterizam o ensaio, não impõem um limite funcional ao catálogo.
+### RNF02 · Persistência dos registos
 
----
-
-### RNF02 · Persistência dos registos confirmados
-
-**Descrição** — O sistema deve conservar **100% dos registos cuja conclusão foi confirmada ao utilizador** após um encerramento normal ou uma interrupção do processo da aplicação seguida de novo arranque, mantendo identificadores, associações, datas e valores. A interrupção considerada não inclui destruição do armazenamento.
-**Fonte** — STK-03 Gestor do parque · necessidade de não perder devoluções e de manter um estado fiável; HU-02 a HU-07
+**Descrição** — O sistema deve conservar os registos confirmados após um reinício.
+**Fonte** — STK-03 Gestor do parque · HU-02 a HU-07
 **Prioridade** — Must
-**Casos de uso** — UC01, UC02, UC03, UC04 e UC05
+**Casos de uso** — UC01 a UC05
 
-**Critérios de aceitação**
+**Critério de aceitação**
 
-- Dado um conjunto de registos confirmados que inclua uma requisição pendente, uma aprovada, uma recusada com motivo, um empréstimo ativo e uma devolução em atraso com penalização e observação, quando o sistema é encerrado normalmente e reiniciado, então todos os registos conservam os mesmos dados, com **zero perdas, alterações indevidas ou duplicações**.
-- Dado o mesmo conjunto, quando o processo da aplicação é interrompido depois da confirmação das operações e reiniciado sem repor os dados de arranque, então a comparação dos registos antes e depois também apresenta **zero perdas, alterações indevidas ou duplicações**.
+- Após um encerramento normal ou uma interrupção da aplicação, o reinício conserva todos os registos confirmados sem perdas, alterações indevidas ou duplicações.
 
-> A verificação usa a mesma data de referência antes e depois do reinício, para não confundir perda de dados com a atualização legítima de um empréstimo para Em atraso. A inspeção dos dados persistidos pode integrar o procedimento de teste, sem criar um novo caso de uso para os utilizadores.
+### RNF03 · Integridade dos registos
 
----
-
-### RNF03 · Integridade em operações concorrentes ou interrompidas
-
-**Descrição** — As operações que alteram requisições, estados dos equipamentos, devoluções e penalizações devem preservar a consistência dos dados. Uma operação deve produzir todas as suas alterações ou nenhuma, e pedidos concorrentes não podem criar duas requisições em aberto para o mesmo equipamento nem duplicar uma devolução ou a respetiva penalização.
-**Fonte** — STK-03 Gestor do parque · estado único e fiável definido na visão; HU-02, HU-03, HU-04, HU-05 e HU-07; risco R1
+**Descrição** — Cada operação deve guardar todas as alterações associadas ou nenhuma.
+**Fonte** — STK-03 Gestor do parque · risco R1
 **Prioridade** — Must
-**Casos de uso** — UC01, UC02, UC03 e UC04
+**Casos de uso** — UC01 a UC04
 
 **Critérios de aceitação**
 
-- Dado um equipamento disponível e dois requisitantes elegíveis, quando ambos submetem uma requisição em simultâneo, então **exatamente uma** é aceite, fica **uma única** requisição em Pedido pendente e o outro pedido é recusado por indisponibilidade. Em **20 repetições**, com dados repostos antes de cada uma, não ocorre nenhuma dupla atribuição.
-- Dado um empréstimo em atraso ainda não devolvido, quando dois pedidos de devolução para a mesma requisição são processados em simultâneo, então fica registada **uma única devolução e uma única penalização**; a segunda tentativa é recusada. Em **20 repetições**, não ocorre nenhuma duplicação.
-- Dada uma operação de submissão, decisão, levantamento ou devolução, quando se simula uma falha de gravação entre as suas atualizações e antes da confirmação de sucesso, então a operação não é confirmada como concluída e **zero alterações parciais** ficam persistidas. O ensaio cobre cada ponto entre gravações relacionadas existente na implementação; numa devolução em atraso, inclui o registo da devolução, a disponibilidade do equipamento e a penalização.
-
-> Este requisito define o resultado observável; não escolhe uma base de dados nem um mecanismo de implementação. A interrupção após confirmação de sucesso é coberta pelo RNF02.
-
----
+- De dois pedidos simultâneos para o mesmo equipamento disponível, só um é aceite. Duas tentativas simultâneas de devolver o mesmo empréstimo em atraso produzem uma só devolução e uma só penalização.
+- Se falhar uma gravação durante uma operação, os registos ficam como estavam antes dela.
 
 ### RNF04 · Controlo de acesso por papel
 
-**Descrição** — O sistema deve autorizar as operações de acordo com o papel associado ao utilizador identificado: o requisitante consulta a disponibilidade e submete requisições em seu nome; o técnico de balcão decide requisições e regista levantamentos e devoluções; o gestor do parque consulta a lista global de atrasos. A verificação das permissões deve ser aplicada pela operação, mesmo quando não é iniciada pelo ecrã habitual.
-**Fonte** — Papéis de `visao.md` §2 e STK-01, STK-02 e STK-03 de `stakeholders.md`; atores dos casos de uso
+**Descrição** — Só o técnico decide pedidos e regista levantamentos e devoluções. Só o gestor consulta a lista global de atrasos. O requisitante submete pedidos em seu nome.
+**Fonte** — Visão do sistema, secção 2 · STK-01 a STK-03
 **Prioridade** — Must
-**Casos de uso** — UC01, UC02, UC03, UC04 e UC05
+**Casos de uso** — UC01 a UC05
 
-**Critérios de aceitação**
+**Critério de aceitação**
 
-- Dados três utilizadores fictícios, um por papel, quando cada um tenta executar os cinco casos de uso, então **100% das combinações sem o papel exigido** são recusadas, sem alterar registos nem apresentar os dados protegidos. As combinações autorizadas são aceites quando também cumprem as pré-condições funcionais. No UC01, a recusa cobre tanto a consulta de disponibilidade como a submissão.
-- Dado um requisitante identificado, quando tenta submeter uma requisição em nome de outro requisitante, então o sistema recusa a operação e cria **zero requisições**.
-- Dado um utilizador sem o papel necessário ou sem identificação, quando tenta invocar diretamente uma operação protegida por uma entrada exposta pela aplicação, então a operação é recusada em **100% das tentativas**, com os mesmos efeitos da recusa pela interface.
-
-> Usam-se identidades fictícias de teste. A identificação é local ao sistema; não se acrescenta autenticação institucional, integração externa ou um caso de uso de gestão de contas. Para o ensaio, cada identidade tem apenas um dos papéis indicados; não se presume herança de permissões entre eles.
+- Com utilizadores fictícios dos três papéis, todas as tentativas sem permissão são recusadas, sem alterar registos nem apresentar dados protegidos.
