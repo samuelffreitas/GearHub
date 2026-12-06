@@ -26,13 +26,13 @@ Célula vazia é defeito: requisito sem caso de uso não está pronto.
 | **RF06** Identificar e consultar requisições em atraso | HU-06 | UC05 |
 | **RNF01** Tempo de resposta das consultas | HU-01, HU-06 | UC01, UC05 |
 | **RNF02** Persistência dos registos | HU-02 a HU-07 | UC01 a UC05 |
-| **RNF03** Integridade dos registos | risco **R1** | UC01 a UC04 |
+| **RNF03** Integridade dos registos | risco **R1** | UC01 a UC05 |
 | **RNF04** Controlo de acesso por papel | [`visao.md`](visao.md) §2 | UC01 a UC05 |
 
 Os dez requisitos são Must.
 
 - **RF01 e RF02 no mesmo caso de uso:** a consulta de disponibilidade só existe para escolher o que requisitar (`casos-de-uso.md` §3).
-- **RNF03 fora do UC05:** o UC05 só lê, e a transição Em empréstimo → Em atraso que provoca não compete com outra operação pelo mesmo registo.
+- **RNF03 também no UC05:** o UC05 não é só leitura, escreve a transição Em empréstimo → Em atraso. Se coincidir com a devolução do mesmo empréstimo (UC04), o equipamento tem de ficar Disponível, nunca Em atraso, que é transição proibida a partir de Disponível (`backlog.md` §2.1).
 
 ---
 
@@ -44,7 +44,7 @@ Os dez requisitos são Must.
 | **UC02** Decidir requisição | RF03 | RNF02, RNF03, RNF04 |
 | **UC03** Registar levantamento | RF04 | RNF02, RNF03, RNF04 |
 | **UC04** Registar devolução | RF05 | RNF02, RNF03, RNF04 |
-| **UC05** Consultar requisições em atraso | RF06 | RNF01, RNF02, RNF04 |
+| **UC05** Consultar requisições em atraso | RF06 | RNF01 a RNF04 |
 
 Dez requisitos e cinco casos de uso, sem órfãos nos dois sentidos.
 

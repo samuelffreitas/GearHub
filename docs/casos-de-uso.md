@@ -169,7 +169,7 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 | **Ator principal** | Gestor do parque |
 | **Objetivo** | Saber que empréstimos passaram do prazo e não foram devolvidos. |
 | **Pré-condição** | O gestor está identificado no sistema (dados fictícios). |
-| **Pós-condição (sucesso)** | A lista mostra os empréstimos não devolvidos fora de prazo, todos em **Em atraso**. |
+| **Pós-condição (sucesso)** | A lista mostra os empréstimos não devolvidos fora de prazo, todos em **Em atraso**. Nenhum equipamento fora de **Em empréstimo** muda de estado. |
 | **Pós-condição (falha)** | Nada muda, nem os estados, nem os registos. |
 | **Requisitos** | RF06 |
 
@@ -183,6 +183,7 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 - **2a.** Nenhum empréstimo fora de prazo: lista vazia com mensagem informativa, sem erro, e nenhum estado muda.
 - **2b.** O prazo termina hoje: fica fora da lista e continua **Em empréstimo**.
 - **2c.** Empréstimo em atraso já devolvido: fica fora da lista, porque o equipamento está **Disponível**.
-- **3a.** Equipamento já **Em atraso** de uma consulta anterior: aparece na lista e o estado não muda.
+- **3a.** O empréstimo é devolvido entre o passo 2 e o passo 3: o sistema não o marca **Em atraso** e o equipamento fica **Disponível**, porque a transição Disponível → Em atraso não existe (RNF03).
+- **3b.** Equipamento já **Em atraso** de uma consulta anterior: aparece na lista e o estado não muda.
 
 > A consulta não aplica penalizações. O bloqueio nasce da devolução (RF05, UC04).
