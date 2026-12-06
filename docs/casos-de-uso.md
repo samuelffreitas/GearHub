@@ -140,36 +140,36 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 | Campo | Conteúdo |
 |---|---|
 | **Ator principal** | Técnico de balcão |
-| **Objetivo** | Encerrar o empréstimo, devolver o equipamento ao catálogo e penalizar o atraso, se houver. |
-| **Pré-condição** | Existe um equipamento em estado **Em empréstimo** ou **Em atraso**. |
-| **Pós-condição (a tempo)** | O equipamento está **Disponível**, a data de devolução está registada e o requisitante não ganha penalização. |
-| **Pós-condição (em atraso)** | O equipamento está **Disponível** e o requisitante tem um bloqueio de **n × K** dias, que identifica a requisição e a data de fim. |
-| **Pós-condição (falha)** | Nada muda: nem o estado, nem os registos, nem as penalizações. |
+| **Objetivo** | Encerrar o empréstimo e penalizar o atraso, se houver. |
+| **Pré-condição** | Existe um equipamento em **Em empréstimo** ou **Em atraso**. |
+| **Pós-condição (a tempo)** | O equipamento está **Disponível**, com a data de devolução registada e sem penalização. |
+| **Pós-condição (em atraso)** | O equipamento está **Disponível** e o requisitante tem um bloqueio de **n × K** dias, com a requisição e a data de fim. |
+| **Pós-condição (falha)** | Nada muda, nem o estado, nem os registos, nem as penalizações. |
 | **Requisitos** | RF05 |
 
 **Fluxo principal (devolução a tempo)**
-1. O técnico seleciona o empréstimo do equipamento ou kit a devolver.
+1. O técnico seleciona o empréstimo a devolver.
 2. O técnico regista a devolução e, se quiser, uma observação sobre o estado do equipamento.
 3. O sistema verifica que a devolução acontece até ao dia do prazo, inclusive.
-4. O sistema regista a data de devolução, guarda a observação se estiver preenchida e passa o equipamento a **Disponível**.
+4. O sistema regista a data, guarda a observação e passa o equipamento a **Disponível**.
 
 **Fluxos alternativos**
-- **3a.** A devolução acontece **n** dias depois do prazo: o sistema regista o atraso, passa o equipamento a **Disponível** e aplica ao requisitante um bloqueio de **n × K** dias. Uma observação preenchida não dispensa o bloqueio.
-- **2a.** O kit está incompleto: o sistema recusa a devolução, o equipamento mantém-se Em empréstimo ou Em atraso e não há penalização nova.
-- **2b.** O empréstimo já foi devolvido: o equipamento está Disponível, o sistema recusa e não cria uma segunda penalização.
-- **2c.** O equipamento está em **Pedido pendente** ou **Reservado**: o sistema recusa, porque não houve levantamento. A passagem de Pedido pendente a Disponível existe, mas é a recusa do UC02 e não uma devolução; a de Reservado a Disponível não existe na máquina de estados.
-- **2d.** O equipamento está **Em manutenção**: o sistema recusa, porque não está emprestado. A passagem de Em manutenção a Disponível é da HU-09, fora destes cinco casos de uso.
+- **3a.** Devolução **n** dias depois do prazo: o sistema regista o atraso, passa o equipamento a **Disponível** e bloqueia o requisitante **n × K** dias. A observação não dispensa o bloqueio.
+- **2a.** Kit incompleto: recusa. O equipamento mantém o estado e não há penalização.
+- **2b.** Empréstimo já devolvido: recusa, sem segunda penalização.
+- **2c.** Equipamento em **Pedido pendente** ou **Reservado**: recusa, não houve levantamento. Pedido pendente → Disponível existe, mas é a recusa do UC02; Reservado → Disponível não existe.
+- **2d.** Equipamento **Em manutenção**: recusa. A passagem Em manutenção → Disponível é da HU-09, fora destes casos de uso.
 
-> **K** (dias de bloqueio por dia de atraso) ainda não está decidido (`riscos.md` §4). Os fluxos usam o símbolo até o cliente o fixar. A contagem segue a hipótese de trabalho registada na mesma secção: o atraso começa no dia **seguinte** ao do prazo.
+> **K** (dias de bloqueio por dia de atraso) ainda não está decidido (`riscos.md` §4). O atraso conta a partir do dia seguinte ao do prazo, hipótese registada na mesma secção.
 
 ### UC05 · Consultar requisições em atraso
 
 | Campo | Conteúdo |
 |---|---|
 | **Ator principal** | Gestor do parque |
-| **Objetivo** | Saber que empréstimos passaram do prazo e ainda não foram devolvidos. |
+| **Objetivo** | Saber que empréstimos passaram do prazo e não foram devolvidos. |
 | **Pré-condição** | O gestor está identificado no sistema (dados fictícios). |
-| **Pós-condição (sucesso)** | A lista mostra todos os empréstimos não devolvidos cujo prazo já passou, e cada um desses equipamentos está em **Em atraso**. |
+| **Pós-condição (sucesso)** | A lista mostra os empréstimos não devolvidos fora de prazo, todos em **Em atraso**. |
 | **Pós-condição (falha)** | Nada muda, nem os estados, nem os registos. |
 | **Requisitos** | RF06 |
 
@@ -177,12 +177,12 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 1. O gestor pede a lista de requisições em atraso.
 2. O sistema procura os empréstimos não devolvidos cujo prazo terminou no dia anterior ou antes.
 3. O sistema passa esses equipamentos de **Em empréstimo** a **Em atraso**.
-4. O sistema mostra a lista, com o requisitante, o equipamento ou kit, o prazo e os dias de atraso em cada linha.
+4. O sistema mostra, em cada linha, o requisitante, o equipamento ou kit, o prazo e os dias de atraso.
 
 **Fluxos alternativos**
-- **2a.** Nenhum empréstimo passou do prazo: o sistema mostra uma lista vazia com uma mensagem informativa, sem erro, e nenhum estado muda.
-- **2b.** O prazo de um empréstimo termina hoje: fica fora da lista e continua **Em empréstimo**, porque o atraso só conta a partir do dia seguinte.
-- **2c.** Um empréstimo que esteve em atraso já foi devolvido: fica fora da lista, porque o equipamento está **Disponível**.
-- **3a.** O equipamento já ficou **Em atraso** numa consulta anterior: aparece na lista e o estado não muda.
+- **2a.** Nenhum empréstimo fora de prazo: lista vazia com mensagem informativa, sem erro, e nenhum estado muda.
+- **2b.** O prazo termina hoje: fica fora da lista e continua **Em empréstimo**.
+- **2c.** Empréstimo em atraso já devolvido: fica fora da lista, porque o equipamento está **Disponível**.
+- **3a.** Equipamento já **Em atraso** de uma consulta anterior: aparece na lista e o estado não muda.
 
-> A consulta nunca aplica penalizações. O bloqueio do requisitante nasce da devolução (RF05, UC04), e não de alguém olhar para a lista.
+> A consulta não aplica penalizações. O bloqueio nasce da devolução (RF05, UC04).
