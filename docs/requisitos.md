@@ -79,6 +79,7 @@ Os requisitos derivam da visão e do backlog do E1 e respeitam a lista de exclus
 - Dado um equipamento **Disponível** (sem requisição aprovada), quando o técnico tenta registar o levantamento, então o sistema recusa, porque a transição Disponível → Em empréstimo não existe.
 - Dado um equipamento em estado **Pedido pendente**, quando o técnico tenta registar o levantamento, então o sistema recusa e o estado não muda.
 - Dado um equipamento já **Em empréstimo**, quando o técnico tenta registar novo levantamento, então o sistema recusa e o prazo original não muda.
+- Dado um equipamento em estado **Em manutenção**, quando o técnico tenta registar o levantamento, então o sistema recusa, porque a transição Em manutenção → Em empréstimo não existe.
 
 > **D** (duração do empréstimo, em dias) ainda não está decidido (`riscos.md` §4). Os critérios usam o símbolo até o cliente o fixar.
 

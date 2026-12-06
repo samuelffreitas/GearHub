@@ -78,12 +78,16 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 1. O requisitante pede a lista de equipamentos e kits disponíveis.
 2. O sistema mostra só os equipamentos em estado **Disponível**. Um kit aparece como uma unidade.
 3. O requisitante escolhe um equipamento ou kit e submete a requisição.
-4. O sistema verifica que o requisitante não tem penalização ativa.
+4. O sistema verifica que o requisitante não tem penalização ativa e que ainda não atingiu o limite de **M** requisições em aberto.
 5. O sistema cria a requisição em **Pedido pendente**. O equipamento deixa de aparecer como disponível.
 
 **Fluxos alternativos**
+- **2a.** Não existem equipamentos em estado **Disponível**: o sistema mostra uma lista vazia com uma mensagem informativa, sem erro, e o caso de uso termina.
 - **3a.** O equipamento não está em estado Disponível no momento da submissão: o sistema recusa e o estado não muda.
 - **4a.** Penalização ativa: o sistema recusa e indica a data em que a penalização termina.
+- **4b.** Limite de requisições atingido: o requisitante já tem **M** requisições em aberto; o sistema recusa a nova requisição e o estado do equipamento não muda.
+
+> **M** (máximo de requisições em aberto por requisitante) ainda não está decidido (`riscos.md` §4). Os fluxos usam o símbolo até o cliente o fixar.
 
 ### UC02 · Decidir requisição
 
@@ -127,6 +131,7 @@ A consulta de equipamentos disponíveis (RF01) faz parte do UC01, porque só ser
 - **2a.** O equipamento está Disponível, sem requisição aprovada: o sistema recusa, porque a transição Disponível → Em empréstimo não existe.
 - **2b.** O equipamento está em Pedido pendente: o sistema recusa e o estado não muda.
 - **2c.** O equipamento já está Em empréstimo: o sistema recusa e o prazo original não muda.
+- **2d.** O equipamento está em estado **Em manutenção**: o sistema recusa, porque a transição Em manutenção → Em empréstimo não existe.
 
 > **D** (duração do empréstimo, em dias) ainda não está decidido (`riscos.md` §4). Os fluxos usam o símbolo até o cliente o fixar.
 
